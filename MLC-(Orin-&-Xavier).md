@@ -3,7 +3,7 @@
 </details><details><summary><b>Orin(JP6): </b><a href="https://hub.docker.com/repository/docker/corupta/mlc/tags/0.20.0-r36.4-cp312-cu128-24.04/">corupta/mlc:0.20.0-r36.4-cp312-cu128-24.04</a></summary>
 
 ```
-git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout b985f3
+git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout 9b5ebf5
 LSB_RELEASE=24.04 CUDA_VERSION=12.8 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7 NUMPY_VERSION=1 jetson-containers build mlc:0.20.0
 ```
 </details>
