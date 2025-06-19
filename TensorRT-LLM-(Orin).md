@@ -4,6 +4,7 @@
 
 ## Old Images
 <details><summary><a href="https://hub.docker.com/repository/docker/corupta/lmdeploy/tags/0.8.1-r35.6.1-cp312-cu122-20.04/">corupta/tensorrt_llm:0.21.0-r36.4-cp312-cu128-24.04</a></summary>
+
 ```
 git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout 8ca4c27
 LSB_RELEASE=24.04 CUDA_VERSION=12.8 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7 NUMPY_VERSION=1 TENSORRT_VERSION=10.7 jetson-containers build tensorrt_llm:0.21.0
