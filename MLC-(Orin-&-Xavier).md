@@ -10,6 +10,37 @@ LSB_RELEASE=24.04 CUDA_VERSION=12.8 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7 NUMP
 
 
 ## Old Images
+<details><summary><a href="https://hub.docker.com/repository/docker/corupta/mlc/tags/0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04">corupta/mlc:0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04</a></summary>
+
+Ok we have both flashinfer and mlc installed, but it can't utilize flashinfer fully, due to idk really. Might be a memory issue with flashinfer. Might be fixable at runtime if the generated plans are somehow forced to use kernels with lower `CTA_TILE_Q`. I gave up after a while, sharing the image so that if anyone cares, they might try it. This image also contains my AWQ patch for qwen3. If you run `pip uninstall flashinfer` and try to compile an image you will see `The model will fallback to TIR-based KV cache.` and it actually runs, but slower than flashinfer alternative and I think prefill length is highly limited, (no pages as far as I understood but I might be wrong). If you compile with flashinfer, it still succeeds but you get a cuda error when it tries to allocate KV cache with generated flashinfer kernels.
+
+```
+git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout ???
+LSB_RELEASE=22.04 CUDA_VERSION=12.4 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7.1 NUMPY_VERSION=1 jetson-containers build mlc:0.20.0
+```
+
+Some more relevant commands :)
+```
+docker run -dit --rm --gpus all -v /mnt/nvme/cache:/root/.cache -p 9000:9000 \
+  -e HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN} \
+  -e HF_HUB_CACHE=/root/.cache/huggingface \
+  corupta/mlc:0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04
+
+docker exec -it [container-id] bash
+
+export TVM_HOME=/opt/mlc-llm/3rdparty/tvm
+export MLC_MODEL_PATH=/root/.cache/mlc_llm/corupta/DeepSeek-R1-0528-Qwen3-8B-int4-AutoRound-inc-q4f16_awq-MLC/
+export MODEL_LIB=${MLC_MODEL_PATH}aarch64-cu124-sm72.so
+
+mlc_llm compile --device cuda --opt O3 $MLC_MODEL_PATH -o $MODEL_LIB \
+  --debug-dump /root/.cache/mlc_llm/debug \
+  --overrides='prefill_chunk_size=2048'
+
+mlc_llm serve --mode interactive --device cuda \
+  --host 0.0.0.0 --port 9000 \
+  --model-lib $MODEL_LIB $MLC_MODEL_PATH
+```
+</details>
 
 
 ## Notes
@@ -76,7 +107,7 @@ TODO TAKE A VIDEO RECORDING
 <details><summary>✅ Build MLC with flashinfer for Orin, tag it as 0.20.0</summary>
 Build succeeded for Orin. Flashinfer is problematic in dustynv images (It says falling back to TIR-based KVCache when models are run) but works fine here. Also, AWQ MLC Deepseek Qwen3 model works much better than any other quant.
 </details>
-<details><summary>🔄 Build MLC with flashinfer for Orin, tag it as 0.20.0</summary>
+<details><summary>❌ Build MLC with flashinfer for Jetson, tag it as 0.20.0</summary>
 Yeah I built it, it successfully compiled when given a model, but when it ran, some cuda terror happened. :) It might be that the current version of flashinfer kernels try to use too much shared memory per block. Trying to validate that this is the issue at the moment.
 
 ```
