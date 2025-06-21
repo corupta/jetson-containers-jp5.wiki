@@ -55,7 +55,10 @@ It might not be a good idea :/
 Even building it for Orin required me to do several patches. I successfully built it once and had some runtime issues. I'm currently fixing those issues to reach a stable version, yet pypi went down while doing so. I'll continue when it is up.
 </details>
 <details><summary>🔄 Re-build tensorrt-llm:0.21.1 for Orin</summary>
-So, I saw that tensorrt llm fused attention kernels were problematic, so I found that they are built for sm86 but not sm87. My patch is to roughly replace almost all 86 with 87 in custom tensorrt llm kernels :). Fun fact, while I was patching the latest commit, they just added a new commit, but its changes won't matter much for now. (They are improving MOE, it'd be super useful once Qwen3 Coder 30b a3b is released, it'd be the best model to run in Jetson Thor for coding prolly :))
+So, I saw that tensorrt llm fused attention kernels were problematic, so I found that they are built for sm86 but not sm87. My patch is to roughly replace almost all 86 with 87 in custom tensorrt llm kernels :). Fun fact, while I was patching the latest commit, they just added a new commit, but its changes won't matter much for now. (They are improving MOE, it'd be super useful once Qwen3 Coder 30b a3b is released, it'd be the best model to run in Jetson Thor for coding prolly :)) Took a few days to fix those kernels.
+</details>
+<details><summary>🔄 Re-build tensorrt-llm:0.21.2 for Orin</summary>
+It might be good to implement mmep feature from the v0.12-jetson branch. I think it will only affect trt llm cpp runtime (when torch backend is not used, but I'm not sure) 
 </details>
 <details><summary>🔄 Build tensorrt-llm:0.22.0 😄 for Thor (when both are released) </summary>
 So, I saw that tensorrt llm fused attention kernels were problematic, so I found that they are built for sm86 but not sm87. My patch is to roughly replace almost all 86 with 87 in custom tensorrt llm kernels :). Fun fact, while I was patching the latest commit, they just added a new commit, but its changes won't matter much for now. (They are improving MOE, it'd be super useful once Qwen3 Coder 30b a3b is released, it'd be the best model to run in Jetson Thor for coding prolly :))
