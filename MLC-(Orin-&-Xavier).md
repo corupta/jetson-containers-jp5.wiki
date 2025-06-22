@@ -1,6 +1,6 @@
 # Docker Images
 * **Xavier(JP5):** TODO
-</details><details><summary><b>Orin(JP6): </b><a href="https://hub.docker.com/repository/docker/corupta/mlc/tags/0.20.0-r36.4-cp312-cu128-24.04/">corupta/mlc:0.20.0-r36.4-cp312-cu128-24.04</a></summary>
+</details><details><summary><b>Orin(JP6): </b><a href="https://hub.docker.com/layers/corupta/mlc/0.20.0-r36.4-cp312-cu128-24.04/images/sha256-cf964c3eca8aad390b0748ac186b3353265fd34d15fc26be2530b9b5cd658a87">corupta/mlc:0.20.0-r36.4-cp312-cu128-24.04</a></summary>
 
 ```
 git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout 9b5ebf5
@@ -10,7 +10,7 @@ LSB_RELEASE=24.04 CUDA_VERSION=12.8 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7 NUMP
 
 
 ## Old Images
-<details><summary><b>Xavier(JP5):</b> <a href="https://hub.docker.com/repository/docker/corupta/mlc/tags/0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04">corupta/mlc:0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04</a></summary>
+<details><summary><b>Xavier(JP5):</b> <a href="https://hub.docker.com/layers/corupta/mlc/0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04/images/sha256-aa2d02ec60b8babfa16eb093d5683cabdfd1135d37c0f639ec371167daddc29f">corupta/mlc:0.20.0-buggyfi-r35.6.1-cp312-cu124-22.04</a></summary>
 
 Ok we have both flashinfer and mlc installed, but it can't utilize flashinfer fully, due to idk really. Might be a memory issue with flashinfer. Might be fixable at runtime if the generated plans are somehow forced to use kernels with lower `CTA_TILE_Q`. I gave up after a while, sharing the image so that if anyone cares, they might try it. This image also contains my AWQ patch for qwen3. If you run `pip uninstall flashinfer` and try to compile an image (or just use `--flashinfer 0`) you will see `The model will fallback to TIR-based KV cache.` and it actually runs, but slower than flashinfer alternative and I think prefill length is highly limited, (no pages as far as I understood but I might be wrong). If you compile with flashinfer, it still succeeds but you get a cuda error when it tries to allocate KV cache with generated flashinfer kernels.
 
