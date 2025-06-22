@@ -1,22 +1,20 @@
 # Docker Images
-* **Xavier(JP5):** TODO
-* **Orin(JP6):** TODO
-
-## Old Images
-<details><summary><a href="https://hub.docker.com/repository/docker/corupta/lmdeploy/tags/0.8.1-r35.6.1-cp312-cu122-20.04/">corupta/lmdeploy:0.8.1-r35.6.1-cp312-cu122-20.04</a></summary>
+<details><summary><b>Xavier(JP5): </b> <a href="https://hub.docker.com/layers/corupta/lmdeploy/0.8.1-r35.6.1-cp312-cu122-20.04/images/sha256-c3a5c03d01bd66f1fc7b4ac5c6ae3a202da634384825812b4532c5b7fc64bdc2">corupta/lmdeploy:0.8.1-r35.6.1-cp312-cu122-20.04</a></summary>
 
 ```
 git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout 93e29f
 CUDA_VERSION=12.2 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7 NUMPY_VERSION=1 CUDNN_VERSION=9.10 jetson-containers build lmdeploy:0.8.1
 ```
 
-</details><details><summary><a href="https://hub.docker.com/repository/docker/corupta/lmdeploy/tags/0.8.1-r36.4-cp312-cu128-24.04/">corupta/lmdeploy:0.8.1-r36.4-cp312-cu128-24.04</a></summary>
+</details><details><summary><b>Orin(JP6): </b><a href="https://hub.docker.com/layers/corupta/lmdeploy/0.8.1-r36.4-cp312-cu128-24.04/images/sha256-9f90a126e1992d87375f595ae60f17b7ed9e0f9b7cf19a2c94afada9eac88873">corupta/lmdeploy:0.8.1-r36.4-cp312-cu128-24.04</a></summary>
 
 ```
 git clone https://github.com/corupta/jetson-containers-jp5.git && cd jetson-containers-jp5 && git checkout b985f3
 LSB_RELEASE=24.04 CUDA_VERSION=12.8 PYTHON_VERSION=3.12 PYTORCH_VERSION=2.7 NUMPY_VERSION=1 jetson-containers build lmdeploy:0.8.1
 ```
 </details>
+
+## Old Images
 
 ## Notes
 * 0.8.1 corresponds to 0.8.0 commit [InternLM/lmdeploy#19f6d68](https://github.com/InternLM/lmdeploy/commit/19f6d68)
@@ -106,6 +104,7 @@ services:
 Build succeeded for both Orin and Xavier :)
 </details>
 <details><summary>🔄 Rebuild lmdeploy, tag it as 0.8.2</summary>
-It seems the turbomind engine has new commits enabling rope-yarn support. It enables extending the Qwen3 context size correctly (in par with the official docs) to 128k.
+
+~~It seems the turbomind engine has new commits enabling rope-yarn support. It enables extending the Qwen3 context size correctly (in par with the official docs) to 128k.~~ 0.8.1 already has it, doesn't seem to use attn-factor tho. Let's rebuild when some significant updates are done.
 </details>
 
